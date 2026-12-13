@@ -1,48 +1,41 @@
 # Estimating π with Monte Carlo Simulation
 
-An interactive statistical application built with **R and Shiny**
-that explores how random sampling can be used to estimate the
-mathematical constant π.
+How close can 1,000 random points get you to π? In the example below, 789 points landed inside a quarter-circle. Multiplying that fraction by four gives **3.156**, about **0.46%** above π.
 
-The project demonstrates the relationship between probability,
-simulation, sample size, and estimation accuracy through three
-different Monte Carlo methods.
+This R Shiny app lets you change the sample size, repeat a simulation and compare three ways to estimate π.
 
-## Simulation Methods
+![The dartboard simulation with seed 42 places 789 of 1,000 points inside the quarter-circle and estimates pi as 3.156.](monte-carlo.png)
 
-| Method | Description |
-|---|---|
-| Dartboard Method | Estimates π using randomly generated points within a square and an inscribed circle. |
-| Buffon's Needle | Estimates π using the probability of randomly dropped needles crossing parallel lines. |
-| Monte Carlo Integration | Approximates π through numerical integration using random sampling. |
+## Run the app
 
-## Project Objectives
+Download the repository and open R or RStudio in the folder containing [monte-carlo-pi-estimation.R](monte-carlo-pi-estimation.R).
 
-- Estimate π using three simulation techniques.
-- Investigate the relationship between sample size and estimation accuracy.
-- Compare the performance and consistency of different estimators.
-- Demonstrate the convergence of Monte Carlo estimates.
+Install the packages once in the R console.
 
-## Tools and Technologies
+```r
+install.packages(c("shiny", "ggplot2", "scales"))
+```
 
-- R
-- Shiny
-- Monte Carlo Simulation
-- Statistical Computing
-- Interactive Data Visualization
+Launch the app from the same folder.
 
-## Key Statistical Concepts
+```r
+shiny::runApp("monte-carlo-pi-estimation.R")
+```
 
-- Probability and random sampling
-- Monte Carlo estimation
-- Law of Large Numbers
-- Estimation error
-- Convergence and precision
+The script header uses the example name `app.R`. The command above uses the filename in this repository.
 
-## Interactive Experiment
+## Compare the methods
 
-Increase the number of simulations and observe how the estimates
-behave relative to the true value of π (3.14159265...).
+| Method | What the simulation measures |
+| --- | --- |
+| Dartboard | The fraction of points in a unit square that land inside a quarter-circle of radius one. |
+| Monte Carlo integration | The average of `4 / (1 + x^2)` over uniformly sampled values of `x` between 0 and 1. |
+| Buffon’s needle | How often a randomly dropped needle crosses a parallel line, given the needle length and line spacing. |
 
-Larger sample sizes generally improve precision and reduce
-variability across repeated simulations.
+## Try it
+
+1. Open **Method 1: Dartboard**. Use **1,000** points and a fixed seed of **42**, then click **Run Simulation** to reproduce the screenshot.
+2. Select **Convergence Plot** to see the running estimate as points accumulate.
+3. Turn off the fixed seed and repeat the simulation several times. Then increase the sample size to **10,000** and compare the spread of the estimates.
+
+A larger sample usually reduces variation across runs. An individual run can still land farther from π.
